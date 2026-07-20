@@ -1,0 +1,24 @@
+# Dependencias
+node_modules/
+**/node_modules/
+
+# Base de datos SQLite (generada automáticamente al arrancar)
+backend/data/database.sqlite
+backend/data/*.sqlite
+
+# Variables de entorno (contienen datos sensibles)
+.env
+**/.env
+
+# Build de producción del frontend
+frontend/dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# SO / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

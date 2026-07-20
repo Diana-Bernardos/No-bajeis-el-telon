@@ -1,0 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+/* ==========================================================================
+   SISTEMA DE DISEÑO - VARIABLES DE MARCA PERSONALIZABLES
+   ========================================================================== */
+:root {
+  /* Paleta cromática en HSL (Modificable para adaptarse a la marca Canva) */
+  --color-bg-primary-hsl: 280, 8%, 5%;
+  --color-bg-secondary-hsl: 280, 8%, 8%;
+  --color-bg-tertiary-hsl: 280, 8%, 14%;
+  
+  --color-bg-primary: hsl(var(--color-bg-primary-hsl));
+  --color-bg-secondary: hsl(var(--color-bg-secondary-hsl));
+  --color-bg-tertiary: hsl(var(--color-bg-tertiary-hsl));
+
+  --color-text-primary: hsl(0, 0%, 98%);
+  --color-text-secondary: hsl(280, 4%, 72%);
+  --color-text-muted: hsl(280, 4%, 48%);
+
+  /* Acentos y colores destacados */
+  --color-accent-gold: hsl(45, 65%, 52%);         /* Dorado Broadway: #d4af37 */
+  --color-accent-gold-hover: hsl(45, 75%, 62%);
+  --color-accent-gold-glow: hsla(45, 65%, 52%, 0.3);
+
+  --color-accent-red: hsl(358, 77%, 41%);         /* Rojo Terciopelo: #ba181b */
+  --color-accent-red-hover: hsl(358, 85%, 48%);
+  --color-accent-red-glow: hsla(358, 77%, 41%, 0.35);
+
+  /* Elementos de cristal (Glassmorphism) */
+  --color-glass-bg: rgba(13, 11, 13, 0.75);
+  --color-glass-bg-hover: rgba(22, 18, 22, 0.85);
+  --color-glass-border: rgba(214, 175, 55, 0.15);
+  --color-glass-border-red: rgba(186, 24, 27, 0.25);
+
+  /* Fuentes tipográficas */
+  --font-title: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Transiciones fluidas - Usando curvas Bezier dinámicas */
+  --transition-fast: 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-normal: 0.4s cubic-bezier(0.16, 1, 0.3, 1); /* Out-Quintic para fluidez extrema */
+  --transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-spring: 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); /* Efecto rebote elástico */
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.9);
+  --shadow-gold-neon: 0 0 20px var(--color-accent-gold-glow);
+  --shadow-red-neon: 0 0 20px var(--color-accent-red-glow);
+}
+
+/* ==========================================================================
+   RESETEOS Y ELEMENTOS BASE
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-text-primary);
+  transition: color var(--transition-normal);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+button, input, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  background: none;
+  border: none;
+  color: inherit;
+  transition: all var(--transition-fast);
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Personalización del Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-bg-primary);
+  transition: background var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-gold);
+}
+
+/* ==========================================================================
+   EFECTOS MULTIMEDIA Y GRADIENTES
+   ========================================================================== */
+
+/* Fondo de gradiente ambiental teatral */
+.ambient-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(186, 24, 27, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 90% 80%, rgba(214, 175, 55, 0.05) 0%, transparent 55%);
+  z-index: -1;
+  pointer-events: none;
+  transition: background var(--transition-slow);
+}
+
+/* Efecto Glassmorphism */
+.glass-panel {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal), background-color var(--transition-normal);
+}
+
+.glass-panel-red {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-glass-border-red);
+  box-shadow: var(--shadow-md), var(--shadow-red-neon);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal), background-color var(--transition-normal);
+}
+
+/* Botones Premium con Efecto Spring */
+.btn-gold {
+  background: linear-gradient(135deg, var(--color-accent-gold), hsl(45, 60%, 40%));
+  color: var(--color-bg-primary);
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow-sm), var(--shadow-gold-neon);
+  transition: transform var(--transition-spring), box-shadow var(--transition-normal), filter var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-gold:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: var(--shadow-md), 0 8px 25px rgba(214, 175, 55, 0.5);
+  filter: brightness(1.15);
+}
+
+.btn-gold:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-outline {
+  border: 1px solid var(--color-accent-gold);
+  color: var(--color-accent-gold);
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+  transition: transform var(--transition-spring), background var(--transition-normal), box-shadow var(--transition-normal);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-outline:hover {
+  background: rgba(214, 175, 55, 0.1);
+  box-shadow: var(--shadow-gold-neon);
+  transform: translateY(-3px) scale(1.03);
+}
+
+.btn-outline:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-red {
+  background: linear-gradient(135deg, var(--color-accent-red), hsl(358, 65%, 30%));
+  color: var(--color-text-primary);
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow-sm), var(--shadow-red-neon);
+  transition: transform var(--transition-spring), box-shadow var(--transition-normal), filter var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-red:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: var(--shadow-md), 0 8px 25px rgba(186, 24, 27, 0.5);
+  filter: brightness(1.2);
+}
+
+.btn-red:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Efecto de texto dorado con brillo */
+.text-gold-gradient {
+  background: linear-gradient(135deg, var(--color-text-primary) 0%, var(--color-accent-gold) 60%, hsl(45, 60%, 40%) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ==========================================================================
+   SCROLL REVEAL SYSTEM (Efecto de aparición al hacer scroll)
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.98);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+  pointer-events: none; /* Evita interacciones mientras está oculto */
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Retardos de aparición en cascada */
+.delay-1 { transition-delay: 0.15s; }
+.delay-2 { transition-delay: 0.3s; }
+.delay-3 { transition-delay: 0.45s; }
+
+/* Transiciones para la Barra de Navegación */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-accent-gold);
+  transition: width var(--transition-normal) ease, left var(--transition-normal) ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* ==========================================================================
+   ANIMACIONES CORE
+   ========================================================================== */
+@keyframes fadeIn {
+  from { opacity: 0; backdrop-filter: blur(0px); }
+  to { opacity: 1; backdrop-filter: blur(8px); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGold {
+  0% { box-shadow: 0 0 15px rgba(214, 175, 55, 0.2); }
+  50% { box-shadow: 0 0 30px rgba(214, 175, 55, 0.5); }
+  100% { box-shadow: 0 0 15px rgba(214, 175, 55, 0.2); }
+}
+
+@keyframes spotlight {
+  0% { opacity: 0.15; transform: translateX(-50%) scale(0.95); }
+  50% { opacity: 0.25; transform: translateX(-50%) scale(1.05); }
+  100% { opacity: 0.15; transform: translateX(-50%) scale(0.95); }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-normal) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp var(--transition-normal) forwards;
+}
+
+.animate-pulse-gold {
+  animation: pulseGold 2s infinite ease-in-out;
+}
+
+/* Contenedores Responsivos */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* Grid Responsivo para Espectáculos */
+.shows-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .shows-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
